@@ -48,6 +48,13 @@ app.use("/api/v1/teacher", teacherRoutes);
 app.use("/api/v1/student", studentRoutes);
 app.use("/api/v1/attendance", attendanceRoutes);
 app.use("/api/v1/marks", marksRoutes);
+let frontendDistPath = path.join(__dirname, "../myapp/dist");
+let frontendIndexPath = path.resolve(__dirname, "../myapp/dist/index.html");
+console.log(frontendDistPath, frontendIndexPath)
+app.use(express.static(frontendDistPath));
+app.get("/{*splat}", (req, res) => {
+  res.sendFile(frontendIndexPath)
+})
 
 app.use(notFound);
 app.use(errorHandler);

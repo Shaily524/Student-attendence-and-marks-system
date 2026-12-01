@@ -33,12 +33,12 @@ app.use(
   })
 );
 
-app.get("/", (req, res) => {
-  res.json({
-    success: true,
-    message: "Student Attendance and Marks API is running",
-  });
-});
+// app.get("/", (req, res) => {
+//   res.json({
+//     success: true,
+//     message: "Student Attendance and Marks API is running",
+//   });
+// });
 app.use((req,res,next)=>{
   next();
   console.log("Request received:", req.method, req.url);
